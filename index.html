@@ -1,123 +1,151 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MenuCard Agent</title>
+<title>Hindi AI Story Agent</title>
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#fffaf2;
-  color:#29231f;
+ margin:0;background:#101827;color:white;
+ font-family:Arial,sans-serif;
 }
 header{
-  background:#202b24;
-  color:white;
-  padding:24px 16px;
-  text-align:center;
+ background:#18263c;padding:22px 16px;
+ text-align:center;border-bottom:2px solid #8b5cf6;
 }
-header h1{margin:0 0 8px}
-header p{margin:0;color:#ddd}
-.container{padding:20px;max-width:700px;margin:auto}
-input{
-  width:100%;padding:13px;
-  border:1px solid #ccc;border-radius:9px;
-  font-size:16px;
+header h1{margin:0;color:#c4b5fd}
+.container{max-width:700px;margin:auto;padding:18px}
+.card{
+ background:#1e293b;padding:18px;
+ border-radius:14px;margin-bottom:18px;
 }
-h2{margin-top:25px}
-.menu-item{
-  background:white;padding:16px;
-  margin:12px 0;border-radius:12px;
-  box-shadow:0 2px 8px #00000012;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;
+h2{color:#c4b5fd;font-size:20px}
+label{display:block;margin:14px 0 7px}
+input,select,textarea{
+ width:100%;padding:13px;border-radius:8px;
+ border:1px solid #475569;background:#0f172a;
+ color:white;font-size:16px;
 }
-.menu-item h3{margin:0 0 6px}
-.menu-item p{margin:0;color:#777}
-.price{font-weight:bold;color:#b65b24}
 button{
-  background:#b65b24;color:white;
-  border:0;padding:10px 14px;
-  border-radius:8px;font-weight:bold;
+ width:100%;padding:14px;border:0;
+ border-radius:9px;background:#8b5cf6;
+ color:white;font-size:16px;font-weight:bold;
+ margin-top:15px;
 }
-.cart{
-  background:#202b24;color:white;
-  padding:18px;border-radius:12px;
-  margin-top:25px;
+button:active{opacity:.8}
+#output{
+ white-space:pre-wrap;line-height:1.8;
+ color:#e2e8f0;
 }
-footer{text-align:center;padding:25px;color:#777}
+.small{color:#94a3b8;font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>🍽️ MenuCard Agent</h1>
-  <p>Discover Delicious Food</p>
+<h1>🎬 Hindi AI Story Agent</h1>
+<p>AI Story & YouTube Automation</p>
 </header>
 
 <div class="container">
 
-  <input id="search" placeholder="Search your favourite food...">
+<div class="card">
+<h2>📖 Create Your Story</h2>
 
-  <h2>Our Menu</h2>
+<label>कहानी का विषय लिखें</label>
+<input id="topic" placeholder="जैसे गरीब किसान की कहानी">
 
-  <div id="menu">
-    <div class="menu-item">
-      <div><h3>🍕 Pizza</h3><p>Cheesy delicious pizza</p>
-      <span class="price">₹199</span></div>
-      <button onclick="add(199)">Add</button>
-    </div>
+<label>वीडियो की अवधि</label>
+<select id="duration">
+<option>1 मिनट</option>
+<option>3 मिनट</option>
+<option>5 मिनट</option>
+<option>10 मिनट</option>
+</select>
 
-    <div class="menu-item">
-      <div><h3>🍔 Burger</h3><p>Fresh tasty burger</p>
-      <span class="price">₹99</span></div>
-      <button onclick="add(99)">Add</button>
-    </div>
+<label>कहानी का प्रकार</label>
+<select id="type">
+<option>मोटिवेशनल कहानी</option>
+<option>नैतिक कहानी</option>
+<option>भावुक कहानी</option>
+<option>बच्चों की कहानी</option>
+<option>रहस्यमयी कहानी</option>
+</select>
 
-    <div class="menu-item">
-      <div><h3>🍜 Noodles</h3><p>Hot spicy noodles</p>
-      <span class="price">₹149</span></div>
-      <button onclick="add(149)">Add</button>
-    </div>
+<button onclick="generateStory()">✨ Generate Story</button>
+</div>
 
-    <div class="menu-item">
-      <div><h3>🥪 Sandwich</h3><p>Fresh veg sandwich</p>
-      <span class="price">₹79</span></div>
-      <button onclick="add(79)">Add</button>
-    </div>
-  </div>
+<div class="card">
+<h2>📝 Story Output</h2>
+<div id="output">आपकी कहानी यहाँ दिखाई देगी।</div>
+<button onclick="copyStory()">📋 Copy Story</button>
+</div>
 
-  <div class="cart">
-    <h2>🛒 Your Cart</h2>
-    <p>Items: <span id="count">0</span></p>
-    <h3>Total: ₹<span id="total">0</span></h3>
-  </div>
+<div class="card">
+<h2>🚀 अगला लक्ष्य</h2>
+<p>🎙️ AI Voice Generation</p>
+<p>🎥 AI Video Creation</p>
+<p>🖼️ Thumbnail Generator</p>
+<p>📺 YouTube Auto Upload</p>
+<p class="small">ये सुविधाएँ अगले चरणों में जोड़ी जाएँगी।</p>
+</div>
 
 </div>
 
-<footer>
-  Powered by MenuCard Agent
-</footer>
-
 <script>
-let count = 0;
-let total = 0;
+function generateStory(){
+ const topic=document.getElementById("topic").value.trim();
+ const duration=document.getElementById("duration").value;
+ const type=document.getElementById("type").value;
 
-function add(price){
-  count++;
-  total += price;
-  document.getElementById("count").textContent=count;
-  document.getElementById("total").textContent=total;
+ if(!topic){
+  alert("पहले कहानी का विषय लिखें!");
+  return;
+ }
+
+ const story=`🎬 कहानी: ${topic}
+
+प्रकार: ${type}
+अवधि: ${duration}
+
+एक समय की बात है। एक छोटे से गाँव में
+एक व्यक्ति रहता था। उसका जीवन बहुत
+संघर्षपूर्ण था।
+
+एक दिन उसके जीवन में ऐसी घटना हुई
+जिसने उसकी सोच और जिंदगी बदल दी।
+
+उसने हिम्मत नहीं हारी और लगातार
+मेहनत करता रहा।
+
+धीरे-धीरे उसकी मेहनत रंग लाई और
+उसने अपनी मंजिल हासिल कर ली।
+
+सीख:
+जीवन में कभी हार नहीं माननी चाहिए।
+मेहनत और धैर्य से सफलता जरूर मिलती है।
+
+धन्यवाद! कहानी पसंद आए तो चैनल
+को Subscribe जरूर करें।
+
+---
+यह शुरुआती Demo Story है।
+असली AI कहानी निर्माण अगले चरण में जुड़ेगा।`;
+
+ document.getElementById("output").textContent=story;
 }
 
-document.getElementById("search").addEventListener("input",function(){
-  let value=this.value.toLowerCase();
-  document.querySelectorAll(".menu-item").forEach(item=>{
-    item.style.display=item.textContent.toLowerCase().includes(value)?"flex":"none";
-  });
-});
+function copyStory(){
+ const text=document.getElementById("output").textContent;
+ if(!text || text.includes("यहाँ दिखाई देगी")){
+  alert("पहले कहानी बनाइए!");
+  return;
+ }
+ navigator.clipboard.writeText(text)
+ .then(()=>alert("कहानी Copy हो गई!"))
+ .catch(()=>alert("कहानी को लंबे समय तक दबाकर Copy करें।"));
+}
 </script>
 
 </body>
